@@ -1,5 +1,4 @@
 VERSION=$(cat VERSION.txt)
 CGO_ENABLED=0 GOOS=windows GOARCH=arm64 go build -o curd-windows-arm64.exe -ldflags="-X main.version=${VERSION}" -trimpath cmd/curd/main.go
-if [[ "$GITHUB_EVENT_NAME" == "push" && "$GITHUB_REF" == "refs/heads/main" && "$GITHUB_EVENT_HEAD_COMMIT_MESSAGE" == *"release:"* ]] || [[ "$COMPRESS" == "true" ]]; then
-    upx --best --ultra-brute curd-windows-arm64.exe
-fi
+# No UPX here: it cannot pack PE/ARM64 yet ("win64/arm64 is not yet supported")
+# and a nonzero exit from the packer fails the whole CI build, killing the release.
