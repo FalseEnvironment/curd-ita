@@ -19,8 +19,8 @@ you left off — plus:
 
 - Italian audio and subtitles through AnimeWorld, matched to AniList by the
   provider's own IDs instead of by title
-- Multiple providers with ordered fallback (AnimeWorld, AniPM, Anikoto, AniPub,
-  Senshi, AniNeko, AllAnime, Animepahe) at up to 1080p
+- Multiple providers with ordered fallback (AnimeWorld, AniPM, Anikoto, AniLight,
+  AnimeX, AniWaves, AniPub, Senshi, AniNeko, AllAnime, Animepahe) at up to 1080p
 
 Upstream's [README](https://github.com/Wraient/curd#readme) covers the shared
 features, demo videos and the community links in more detail.
@@ -82,7 +82,7 @@ options that differ in this fork:
 
 | Option     | Valid values                                                      | Description                                                                                                                                             |
 | ---------- | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Provider` | `["animeworld"]` (default), `stacked`, or any single-provider list | `["animeworld"]` plays Italian only, with no fallback. `stacked` uses the upstream chain: animeworld → anipm → anikoto → anipub → senshi → anineko → allanime → animepahe. |
+| `Provider` | `["animeworld"]` (default), `stacked`, or any single-provider list | `["animeworld"]` plays Italian only, with no fallback. `stacked` uses the upstream chain: animeworld → anipm → anikoto → anilight → animex → aniwaves → anipub → senshi → anineko → allanime → animepahe. |
 | `SubOrDub` | `sub` (default), `dub`                                            | On AnimeWorld, `sub` means Italian subtitles and `dub` means Italian audio.                                                                              |
 
 You can quit at any time and the resume position is saved in the history file. More
@@ -143,7 +143,7 @@ keeps the pending MyAnimeList PKCE state so the login can be completed manually.
 | `SaveMpvSpeed`            | Boolean    | `true`, `false`                                        | Retains the playback speed set in MPV for next episode.                                           |
 | `SkipFiller`              | Boolean    | `true`, `false`                                        | Skips filler episodes when supported.                                                             |
 | `MenuOrder`               | String     | Comma-separated list                                   | Controls which menu items appear and their order. Available options: `CURRENT`, `ALL`, `UNTRACKED`, `UPDATE`, `REMAP_PROVIDER`, `CONTINUE_LAST`, `PLANNING`, `COMPLETED`, `PAUSED`, `DROPPED`, `REWATCHING`, `TRACKER`, `PROVIDER`. Only listed items will be shown. Default: `CURRENT,ALL,UNTRACKED,UPDATE,REMAP_PROVIDER,CONTINUE_LAST,TRACKER,PROVIDER` |
-| `Provider`                | List       | `["animeworld"]`, `stacked`, or any provider list      | Sets the content-provider fallback list. `["animeworld"]` (fork default) plays Italian only, with no fallback. `stacked` uses the full chain: animeworld → anipm → anikoto → anipub → senshi → anineko → allanime → animepahe. anineko, allanime and animepahe are disabled by default (site down / anti-bot / Cloudflare) unless included in `Provider`. |
+| `Provider`                | List       | `["animeworld"]`, `stacked`, or any provider list      | Sets the content-provider fallback list. `["animeworld"]` (fork default) plays Italian only, with no fallback. `stacked` uses the full chain: animeworld → anipm → anikoto → anilight → animex → aniwaves → anipub → senshi → anineko → allanime → animepahe. senshi, anineko, allanime and animepahe are disabled by default (upstream down / anti-bot / Cloudflare) unless included in `Provider`. |
 | `ManualProviderSearch`    | Boolean    | `true`, `false`                                        | Skip automatic provider matching and always show provider search results for manual selection. Displays a hint with the tracker title, format (TV/Movie/etc.), episode count, and sub/dub mode. Default: `false` |
 | `TrackingLocal`           | Boolean    | `true`                                                 | Legacy compatibility flag. Local playback history is always enabled.                              |
 | `TrackingRemote`          | Enum       | `none`, `anilist`, `myanimelist`, `anilist+myanimelist`| Selects which remote tracker curd syncs with.                                                     |
@@ -193,6 +193,9 @@ match, set `Provider=stacked` in the config.
 - [Animepahe Content](https://animepahe.pw/) - Alternative provider for 1080p streams
 - [Anikoto](https://anikototv.to/) - VRF-protected catalog with native MegaPlay stream resolution
 - [AniPM](https://ani.pm/) - Default provider with fast JSON APIs and Settlar HLS streams (soft/hard sub + dub)
+- [AniLight](https://anilight.live/) - Fast JSON catalog with MAL IDs and direct mp4 streams + subtitles
+- [AnimeX](https://animex.one/) - GraphQL catalog with MAL IDs and direct HLS streams
+- [AniWaves](https://aniwaves.tv/) - Ajax catalog with vhscdn HLS stream resolution
 - [Jikan](https://jikan.moe/) - Get filler episode number
 
 ## Credits

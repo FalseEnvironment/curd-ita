@@ -328,13 +328,16 @@ Document the decision in a short ADR before building. The compile-time registry 
 
 | Provider | Package | Notes |
 |----------|---------|-------|
-| Senshi | `internal/providers/senshi` | REST search/episodes, Vidcloud source resolution with encrypted HLS proxying, and MAL id keys |
+| Senshi | `internal/providers/senshi` | REST search/episodes, Vidcloud source resolution with encrypted HLS proxying, and MAL id keys. Currently default-disabled: upstream returns Cloudflare 523; re-enable in `register.go` once it recovers |
 | AniPub | `internal/providers/anipub` | JSON search/info/details APIs, MegaPlay embed resolution via `/stream/getSources`, MAL id in `ExtraData` for tracker matching |
 | AniNeko | `internal/providers/anineko` | AJAX search, HTML scrape, bibiemb/vibeplayer embed resolution, `SubStyle` / `HintResolver` |
 | AllAnime | `internal/providers/allanime` | GraphQL search/episodes, parallel stream resolution, `HintResolver` |
 | Animepahe | `internal/providers/animepahe` | DDoS-Guard + rod browser, `IDResolver`, `DefaultDisabled`, `OptOutToken` |
 | Anikoto | `internal/providers/anikoto` | VRF-protected HTML/JSON catalog, native server selection, and MegaPlay AES/HMAC stream resolution |
 | AniPM | `internal/providers/anipm` | JSON search/series/playback-bootstrap APIs, Settlar embed session resolution, soft/hard sub + dub channels |
+| AniLight | `internal/providers/anilight` | JSON search/episodes/sources APIs with session-token handshake, direct mp4 streams + VTT subs on the satella CDN |
+| AnimeX | `internal/providers/animex` | GraphQL catalog search plus REST episodes/servers/sources with direct HLS, per-episode sub/dub flags |
+| AniWaves | `internal/providers/aniwaves` | Ajax search/episode/server lists plus vhscdn embed resolution via getSources HLS |
 | AnimeWorld | `internal/providers/animeworld` | Italian sub/dub catalog with AniList/MAL ids in search payloads, direct MP4 streams, `ProviderModeMatcher` for sub/dub remaps |
 
 Key host files:
